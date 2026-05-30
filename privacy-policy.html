@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANARCH Privacy Policy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-accent"></div>
+  <nav class="nav-bar">
+    <div class="nav-logo">SANARCH</div>
+    <div class="nav-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-and-conditions.html">Terms</a>
+      <a href="account-deletion.html">Delete Account</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1>SANARCH Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> June 1, 2026</p>
+
+    <h2>1. Introduction</h2>
+    <p>Welcome to <strong>SANARCH</strong> ("we," "our," or "us"). SANARCH is a patient-owned digital health records platform that allows you to securely store, organize, and selectively share your personal medical documents.</p>
+    <p>This Privacy Policy explains what information we collect, why we collect it, how we use and protect it, and what rights you have over your data.</p>
+    
+    <p>
+      <strong>Developer:</strong> SANARCH (Student Project)<br>
+      <strong>Headquarters:</strong> Chennai, India<br>
+      <strong>Contact:</strong> eduindiafoundatiion@gmail.com<br>
+      <strong>Effective Date:</strong> June 1, 2026
+    </p>
+    
+    <p>By using the SANARCH app, you agree to the terms of this Privacy Policy.</p>
+
+    <h2>2. Information We Collect</h2>
+
+    <h3>Account Information</h3>
+    <ul>
+      <li>Phone number (required for authentication via OTP)</li>
+      <li>Firebase Authentication UID (internal identifier)</li>
+      <li>Full name (optional, user-provided)</li>
+      <li>Email address (optional, user-provided)</li>
+      <li>Date of birth (optional, user-provided)</li>
+      <li>Height and weight (optional, user-provided)</li>
+    </ul>
+
+    <h3>Health Information</h3>
+    <ul>
+      <li>Uploaded medical documents (PDFs and images including lab reports, prescriptions, X-rays, discharge summaries)</li>
+      <li>Structured data extracted from documents (diagnoses, medications, lab values, hospital names, doctor names, dates)</li>
+      <li>AI-generated plain-English document summaries</li>
+      <li>Your complete medical event timeline</li>
+    </ul>
+
+    <h3>Dependent / Family Member Data</h3>
+    <ul>
+      <li>Name, date of birth, and relationship of family members you add as dependent profiles</li>
+      <li>All medical records associated with those dependents</li>
+      <li>All dependent data is owned and controlled by the primary account holder</li>
+    </ul>
+
+    <h3>Technical Information</h3>
+    <ul>
+      <li>Device information (collected automatically by Firebase)</li>
+      <li>App version</li>
+      <li>IP address (collected in server access logs)</li>
+      <li>Error logs (for debugging and service improvement)</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <p>We use the information we collect for the following purposes:</p>
+    <ul>
+      <li><strong>Authentication:</strong> To verify your identity via phone number OTP and maintain your session securely</li>
+      <li><strong>Health record storage:</strong> To store, organize, and display your uploaded medical documents and timelines</li>
+      <li><strong>AI document processing:</strong> To generate plain-English summaries of your medical documents using third-party AI services (see Section 4)</li>
+      <li><strong>Doctor sharing:</strong> To facilitate selective record sharing with healthcare providers at your explicit request</li>
+      <li><strong>Security and fraud prevention:</strong> To detect and prevent unauthorized access and abuse</li>
+      <li><strong>Legal compliance:</strong> To comply with applicable laws and regulations</li>
+    </ul>
+    <p>We do not use your health data for advertising, user profiling, or any purpose beyond delivering the core app functionality.</p>
+
+    <h2>4. AI Processing Disclosure</h2>
+    <p>SANARCH uses Artificial Intelligence to help you understand your medical documents. This section explains exactly how that works.</p>
+
+    <p><strong>What gets processed by AI:</strong><br>
+    When you upload a medical document, it is processed through the following pipeline:</p>
+    <ol>
+      <li><strong>Microsoft Azure Document Intelligence</strong> — reads and extracts text from your document using optical character recognition (OCR)</li>
+      <li><strong>Groq API (llama-3.3-70b-versatile model)</strong> — structures the extracted text and generates a plain-English summary</li>
+    </ol>
+
+    <p><strong>Important disclosures:</strong></p>
+    <ul>
+      <li>AI-generated summaries are <strong>informational only</strong> and may contain errors, omissions, or inaccuracies</li>
+      <li>AI output does <strong>not</strong> constitute medical advice and does not represent the opinion of a licensed medical professional</li>
+      <li>AI summaries are <strong>not a substitute</strong> for professional medical advice — always verify with your healthcare provider</li>
+      <li>We do <strong>not</strong> use your health data to train AI models</li>
+      <li>Document text is transmitted to Microsoft Azure and Groq solely for the purpose of generating your summary and is not retained by those services for other purposes</li>
+    </ul>
+
+    <h2>5. Data Storage and Security</h2>
+    <p>We take the security of your health data seriously.</p>
+
+    <p><strong>Where your data is stored:</strong></p>
+    <ul>
+      <li><strong>Database:</strong> PostgreSQL hosted on Supabase (encrypted at rest, TLS encryption in transit)</li>
+      <li><strong>Medical documents:</strong> Backblaze B2 encrypted cloud object storage</li>
+      <li><strong>Backend infrastructure:</strong> Railway cloud platform</li>
+    </ul>
+
+    <p><strong>Security measures we implement:</strong></p>
+    <ul>
+      <li>All data is encrypted in transit using TLS/HTTPS</li>
+      <li>JWT-based authentication for all API requests</li>
+      <li>Time-limited sharing tokens (10-minute expiry)</li>
+      <li>Virus scanning on all uploaded files</li>
+      <li>We do not store passwords (authentication is via Firebase OTP only)</li>
+      <li>Access to your records is restricted to your account only, unless you explicitly generate a share token</li>
+    </ul>
+
+    <h2>6. Data Sharing</h2>
+    <p><strong>We share your data only in these specific circumstances:</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Recipient</th>
+          <th>What is shared</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Microsoft Azure</td>
+          <td>Document images</td>
+          <td>OCR text extraction</td>
+        </tr>
+        <tr>
+          <td>Groq API</td>
+          <td>Extracted document text</td>
+          <td>AI summary generation</td>
+        </tr>
+        <tr>
+          <td>Your chosen doctor</td>
+          <td>Selected records you share</td>
+          <td>When you generate a share token</td>
+        </tr>
+        <tr>
+          <td>Legal authorities</td>
+          <td>Data required by law</td>
+          <td>Legal compliance only</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>We explicitly DO NOT:</strong></p>
+    <ul>
+      <li>Sell your personal or health data to any third party</li>
+      <li>Share your data with insurance companies</li>
+      <li>Share your data with employers</li>
+      <li>Share your data with advertisers</li>
+      <li>Use your health data for targeted advertising</li>
+      <li>Share data with other users without your explicit action</li>
+    </ul>
+
+    <h2>7. Doctor Sharing Feature</h2>
+    <p>SANARCH includes a time-limited QR code sharing feature that allows you to share selected medical records with healthcare providers.</p>
+    <ul>
+      <li><strong>You control what is shared:</strong> You select exactly which records to include before generating a share token</li>
+      <li><strong>Time-limited access:</strong> Share tokens expire automatically after 10 minutes</li>
+      <li><strong>You can revoke early:</strong> Tokens can be manually revoked before expiry from within the app</li>
+      <li><strong>You are responsible for who you share with:</strong> SANARCH is not responsible for how a recipient uses shared information once it has been accessed</li>
+    </ul>
+
+    <h2>8. Data Retention</h2>
+    <ul>
+      <li>Your data is retained for as long as your account remains active</li>
+      <li>You may request deletion of your account and all associated data at any time (see Section 9)</li>
+      <li>Upon deletion, your account, health records, uploaded files, extracted data, and AI summaries are permanently deleted</li>
+      <li>Anonymized server logs may be retained for up to 30 days after account deletion for security purposes</li>
+      <li>Data required for legal compliance may be retained as required by applicable law</li>
+    </ul>
+
+    <h2>9. Account and Data Deletion</h2>
+    <p>You have the right to permanently delete your account and all associated data at any time.</p>
+
+    <p><strong>To delete from within the app:</strong><br>
+    Profile → Settings → Delete Account → Confirm</p>
+
+    <p><strong>To request deletion by email:</strong><br>
+    Email eduindiafoundatiion@gmail.com with subject line "Account Deletion Request" and include your registered phone number. We will process your request within 30 days.</p>
+
+    <p><strong>What is deleted:</strong></p>
+    <ul>
+      <li>Your user account and all profile information</li>
+      <li>All uploaded medical documents (from Backblaze B2 storage)</li>
+      <li>All extracted health data and AI summaries</li>
+      <li>All dependent/family member profiles and their records</li>
+      <li>Your complete medical event timeline</li>
+      <li>All generated share tokens</li>
+    </ul>
+
+    <p>For full details, see our Account Deletion Policy at:<br>
+    <a href="https://cypher-0-shift.github.io/sanarch-legal/account-deletion.html">https://cypher-0-shift.github.io/sanarch-legal/account-deletion</a></p>
+
+    <h2>10. Your Rights</h2>
+    <p>You have the following rights regarding your personal data:</p>
+    <ul>
+      <li><strong>Right to access:</strong> Request a copy of the data we hold about you</li>
+      <li><strong>Right to correct:</strong> Update inaccurate or incomplete information from within the app</li>
+      <li><strong>Right to delete:</strong> Delete your account and all associated data (see Section 9)</li>
+      <li><strong>Right to data portability:</strong> Export your records (export feature available in app)</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at eduindiafoundatiion@gmail.com</p>
+
+    <h2>11. Children's Privacy</h2>
+    <p>SANARCH is not intended for users under 13 years of age. We do not knowingly collect personal data from children under 13.</p>
+    <p>Parents or guardians may create dependent profiles for minor children under their own primary account. The primary account holder is responsible for all data associated with minor dependents.</p>
+    <p>If we become aware that we have collected personal data from a child under 13 without verifiable parental consent, we will delete that data immediately.</p>
+
+    <h2>12. Third-Party Services</h2>
+    <p>SANARCH uses the following third-party services. We encourage you to review their privacy policies:</p>
+    <ul>
+      <li><strong>Firebase (Google):</strong> <a href="https://firebase.google.com/support/privacy" target="_blank">https://firebase.google.com/support/privacy</a></li>
+      <li><strong>Microsoft Azure:</strong> <a href="https://privacy.microsoft.com" target="_blank">https://privacy.microsoft.com</a></li>
+      <li><strong>Groq:</strong> <a href="https://groq.com/privacy-policy" target="_blank">https://groq.com/privacy-policy</a></li>
+      <li><strong>Supabase:</strong> <a href="https://supabase.com/privacy" target="_blank">https://supabase.com/privacy</a></li>
+      <li><strong>Backblaze B2:</strong> <a href="https://www.backblaze.com/company/privacy.html" target="_blank">https://www.backblaze.com/company/privacy.html</a></li>
+    </ul>
+
+    <h2>13. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. If we make material changes, we will notify you via an in-app alert. The effective date at the top of this page will always reflect the most recent version.</p>
+    <p>Continued use of the app after changes are posted constitutes your acceptance of the updated policy.</p>
+
+    <h2>14. Contact Us</h2>
+    <p>For any questions, data requests, or privacy concerns:</p>
+    <p>
+      <strong>Email:</strong> eduindiafoundatiion@gmail.com<br>
+      <strong>App:</strong> SANARCH<br>
+      <strong>Headquarters:</strong> Chennai, India
+    </p>
+
+  </main>
+
+  <footer>
+    © 2026 SANARCH · Chennai, India · eduindiafoundatiion@gmail.com
+  </footer>
+</body>
+</html>
